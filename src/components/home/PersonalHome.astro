@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets'
 import { getBlogCollectionEn, sortMDByDate } from '@/server'
 
-import { Icon, SimpleIcon } from '@/components/user'
+import { Icon } from '@/components/user'
 import avatar from '@/assets/profile-avatar.jpg'
 import lhtbLeaderboard from '@/assets/publications/lhtb-leaderboard.png'
 import recursiveSynthesisFigure from '@/assets/publications/recursive-synthesis.png'
@@ -15,71 +15,33 @@ const email = 'li003978@umn.edu'
 const personalEmail = 'andy.anhao.li@gmail.com'
 
 const navItems = [
-  { label: 'About', href: '#about' },
   { label: 'Research', href: '#research' },
-  { label: 'News', href: '#news' },
   { label: 'Publications', href: '#publications' },
-  { label: 'Honors', href: '#honors' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Writing', href: '#writing' }
+  { label: 'News', href: '#news' },
+  { label: 'Blog', href: '/en/blog' },
+  { label: 'CV', href: '/cv.pdf', external: true }
 ]
 
-// Each interest gets a small line icon drawn in a 24×24 box.
+const links = [
+  { label: 'Email', href: `mailto:${email}` },
+  { label: 'Google Scholar', href: scholarUrl },
+  { label: 'GitHub', href: githubUrl },
+  { label: 'LinkedIn', href: linkedinUrl },
+  { label: 'CV', href: '/cv.pdf' }
+]
+
 const interests = [
   {
     title: 'Recursive Self-Improvement',
-    short: 'RSI',
-    body: 'Systems that get better on their own: synthesizing harder tasks, verifying their own outcomes, and training on what survives.',
-    icon: `<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/><path d="M12 8.5v7M8.5 12h7"/>`
+    body: 'Systems that get better on their own: synthesizing harder tasks, verifying their own outcomes, and training on what survives.'
   },
   {
     title: 'Agents',
-    body: 'Language-model agents that use tools and act in real environments, and the harnesses and post-training that make them dependable.',
-    icon: `<rect x="4" y="5" width="16" height="12" rx="3"/><path d="M9 21h6M12 17v4"/><circle cx="9.5" cy="11" r="1.1" fill="currentColor"/><circle cx="14.5" cy="11" r="1.1" fill="currentColor"/>`
+    body: 'Language-model agents that use tools and act in real environments, and the harnesses and post-training that make them dependable.'
   },
   {
     title: 'Long-Horizon Tasks',
-    body: 'Work that takes hundreds of steps, where a single pass/fail says little: dense rewards, credit assignment, and benchmarks that measure partial progress.',
-    icon: `<path d="M3 18c3 0 3-6 6-6s3 4 6 4 3-9 6-9"/><circle cx="3" cy="18" r="1.4" fill="currentColor"/><circle cx="21" cy="7" r="1.4" fill="currentColor"/>`
-  }
-]
-
-const news = [
-  {
-    date: '2026.08',
-    tag: 'Paper',
-    html: `<a href="https://arxiv.org/abs/2608.05466" target="_blank" rel="noreferrer">Recursive Synthesis for Long-Horizon Terminal Tasks</a> is out on arXiv.`
-  },
-  {
-    date: '2026.07',
-    tag: 'Paper',
-    html: `Released <a href="https://arxiv.org/abs/2607.08964" target="_blank" rel="noreferrer">Long-Horizon-Terminal-Bench</a>, a benchmark for agents on extended terminal tasks.`
-  },
-  {
-    date: '2026.07',
-    tag: 'Work',
-    html: 'Wrapped up my second internship at VecML in Bellevue, WA, on LLM agent infrastructure.'
-  },
-  {
-    date: '2026.03',
-    tag: 'ICPC',
-    html: 'Qualified for the <strong>ICPC World Finals</strong>: 9th in North America at NAC, the first UMN team to qualify in 10 years.'
-  },
-  {
-    date: '2025.11',
-    tag: 'ICPC',
-    html: '<strong>Gold</strong> at the ICPC North Central NA Regional, our second regional gold in a row.'
-  },
-  {
-    date: '2025.08',
-    tag: 'Work',
-    html: 'Finished a software engineering internship at VecML, building an AI data analysis platform.'
-  },
-  { date: '2024.11', tag: 'ICPC', html: '<strong>Gold</strong> at the ICPC North Central NA Regional.' },
-  {
-    date: '2024.09',
-    tag: 'School',
-    html: `Started my Bachelor's in Computer Science at the <a href="${umnUrl}" target="_blank" rel="noreferrer">University of Minnesota</a>.`
+    body: 'Work that takes hundreds of steps, where a single pass/fail says little: dense rewards, credit assignment, and benchmarks that measure partial progress.'
   }
 ]
 
@@ -139,75 +101,82 @@ const publications = [
   }
 ]
 
+const news = [
+  {
+    date: 'Aug 2026',
+    html: `<a href="https://arxiv.org/abs/2608.05466" target="_blank" rel="noreferrer">Recursive Synthesis for Long-Horizon Terminal Tasks</a> is out on arXiv.`
+  },
+  {
+    date: 'Jul 2026',
+    html: `Released <a href="https://arxiv.org/abs/2607.08964" target="_blank" rel="noreferrer">Long-Horizon-Terminal-Bench</a>, a benchmark for agents on extended terminal tasks.`
+  },
+  {
+    date: 'Jul 2026',
+    html: 'Wrapped up my second internship at VecML in Bellevue, WA, on LLM agent infrastructure.'
+  },
+  {
+    date: 'Mar 2026',
+    html: 'Qualified for the <strong>ICPC World Finals</strong>: 9th in North America at NAC, the first UMN team to qualify in 10 years.'
+  },
+  {
+    date: 'Nov 2025',
+    html: '<strong>Gold</strong> at the ICPC North Central NA Regional, our second regional gold in a row.'
+  },
+  {
+    date: 'Aug 2025',
+    html: 'Finished a software engineering internship at VecML, building an AI data analysis platform.'
+  },
+  { date: 'Nov 2024', html: '<strong>Gold</strong> at the ICPC North Central NA Regional.' },
+  {
+    date: 'Sep 2024',
+    html: `Started my Bachelor's in Computer Science at the <a href="${umnUrl}" target="_blank" rel="noreferrer">University of Minnesota</a>.`
+  }
+]
+
 const honors = [
   {
     date: '2026',
     title: 'ICPC World Finalist',
-    detail: '9th in North America at NAC; first UMN team to qualify in 10 years',
-    medal: 'world'
+    detail: '9th in North America at NAC; first UMN team to qualify in 10 years'
   },
   {
-    date: '2024, 2025',
+    date: '2024–25',
     title: 'Gold Medal, ICPC North Central NA Regional',
-    detail: 'Two consecutive years',
-    medal: 'gold'
+    detail: 'Two consecutive years'
   },
-  { date: '2021', title: 'USACO Platinum', detail: 'Global top 30', medal: 'plat' },
-  { date: '2021', title: 'Bronze Medal, National Olympiad in Informatics (NOI)', medal: 'bronze' },
-  { date: '2021', title: 'Silver Medal, NOI Winter Camp', medal: 'silver' },
-  { date: '6×', title: 'First Prize, NOIP / CSP', medal: 'gold' }
+  { date: '2021', title: 'USACO Platinum', detail: 'Global top 30' },
+  { date: '2021', title: 'Bronze Medal, National Olympiad in Informatics' },
+  { date: '2021', title: 'Silver Medal, NOI Winter Camp' },
+  { date: '6×', title: 'First Prize, NOIP / CSP' }
 ]
 
 const experience = [
   {
-    date: '2024 — Now',
+    date: '2024–',
     title: "Bachelor's in Computer Science",
-    org: 'University of Minnesota Twin Cities',
-    detail: 'GPA 3.96 / 4.0',
-    href: umnUrl
+    detail: 'University of Minnesota Twin Cities · GPA 3.96'
   },
   {
-    date: '2026 — 2027',
+    date: '2026–27',
     title: 'ICPC Coach',
-    org: 'University of Minnesota',
-    detail: 'Practice contests, training plans, and problem-set design.'
+    detail: 'University of Minnesota'
   },
   {
-    date: 'Summer 2026',
+    date: '2026',
     title: 'Software Engineer Intern',
-    org: 'VecML Inc. · Bellevue, WA',
-    detail: 'LLM agent infrastructure and evaluation.'
+    detail: 'VecML · LLM agent infrastructure and evaluation'
   },
   {
-    date: 'Summer 2025',
+    date: '2025',
     title: 'Software Engineer Intern',
-    org: 'VecML Inc. · Bellevue, WA',
-    detail: 'AI data analysis platform.'
+    detail: 'VecML · AI data analysis platform'
   }
-]
-
-type Link = {
-  label: string
-  href: string
-  icon?: 'email' | 'github' | 'document'
-  simple?: string
-  linkedin?: boolean
-}
-
-const links: Link[] = [
-  { label: 'GitHub', href: githubUrl, icon: 'github' },
-  { label: 'Google Scholar', href: scholarUrl, simple: 'googlescholar' },
-  { label: 'LinkedIn', href: linkedinUrl, linkedin: true },
-  { label: 'Email', href: `mailto:${email}`, icon: 'email' },
-  { label: 'CV', href: '/cv.pdf', icon: 'document' }
 ]
 
 // The homepage is in English, so link the English rendering of each post.
 const recentPosts = sortMDByDate(await getBlogCollectionEn()).slice(0, 4)
-const formatMonth = (date: Date | string) => {
-  const d = new Date(date)
-  return `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}`
-}
+const formatMonth = (date: Date | string) =>
+  new Date(date).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -234,67 +203,53 @@ const jsonLd = JSON.stringify({
 
 <a class='skip-link' href='#main-content'>Skip to content</a>
 
-<!-- Fixed backdrop: drifting aurora, a fading dot grid, film grain, and a cursor spotlight. -->
-<div class='backdrop' aria-hidden='true'>
-  <div class='aurora aurora-1'></div>
-  <div class='aurora aurora-2'></div>
-  <div class='aurora aurora-3'></div>
-  <div class='dots'></div>
-  <div class='grain'></div>
-</div>
-<div class='spotlight' aria-hidden='true'></div>
+<header class='masthead'>
+  <nav class='masthead-inner' aria-label='Primary navigation'>
+    <a class='wordmark' href='/' aria-current='page'>
+      <img src='/favicon/favicon.svg' alt='' width='22' height='22' />
+      Anhao Li
+    </a>
+    <ul class='nav-links'>
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noreferrer' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <button
+      class='theme-toggle'
+      id='personal-theme-toggle'
+      type='button'
+      aria-label='Toggle color theme'
+    >
+      <Icon name='moon' class='icon-moon' />
+      <Icon name='sun' class='icon-sun' />
+    </button>
+  </nav>
+</header>
 
-<div class='shell'>
-  <header class='intro'>
-    <div class='intro-top'>
-      <div class='identity reveal'>
-        <div class='avatar-ring'>
-          <Image
-            src={avatar}
-            alt='Portrait of Anhao Li'
-            class='avatar'
-            width={72}
-            height={72}
-            densities={[1, 2]}
-            loading='eager'
-          />
-        </div>
-        <div class='status'>
-          <span class='status-dot'></span>
-          CS @ University of Minnesota
-        </div>
-      </div>
-
-      <h1 class='name reveal' style='--d: 80ms'>
-        <a href='/' aria-current='page'>Anhao Li</a>
-      </h1>
-      <p class='tagline reveal' style='--d: 160ms'>
-        Building agents that <em>improve themselves</em>.
+<main class='page' id='main-content'>
+  <section class='hero' aria-label='Introduction'>
+    <div class='hero-text'>
+      <h1 class='name'>Anhao Li</h1>
+      <p class='statement'>
+        I work on <span>recursive self-improvement</span>, <span>LLM agents</span>, and
+        <span>long-horizon tasks</span>.
       </p>
-      <p class='intro-sub reveal' style='--d: 240ms'>
-        Research on recursive self-improvement, LLM agents, and long-horizon tasks. ICPC World
+      <p class='affiliation'>
+        Computer Science at the
+        <a href={umnUrl} target='_blank' rel='noreferrer'>University of Minnesota</a>. ICPC World
         Finalist.
       </p>
-
-      <nav class='side-nav reveal' style='--d: 320ms' aria-label='Sections'>
-        <ul>
-          {
-            navItems.map((item, index) => (
-              <li>
-                <a href={item.href}>
-                  <span class='nav-index'>{String(index + 1).padStart(2, '0')}</span>
-                  <span class='nav-line' />
-                  <span class='nav-label'>{item.label}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-    </div>
-
-    <div class='intro-bottom reveal' style='--d: 400ms'>
-      <ul class='socials'>
+      <ul class='hero-links'>
         {
           links.map((link) => (
             <li>
@@ -302,262 +257,205 @@ const jsonLd = JSON.stringify({
                 href={link.href}
                 target={link.href.startsWith('mailto') ? undefined : '_blank'}
                 rel='noreferrer'
-                aria-label={link.label}
-                data-tip={link.label}
               >
-                {link.icon && <Icon name={link.icon} />}
-                {link.simple && <SimpleIcon name={link.simple} size='18' />}
-                {link.linkedin && <span class='linkedin-mark' aria-hidden='true' />}
+                {link.label}
+                <span class='ne' aria-hidden='true'>
+                  ↗
+                </span>
               </a>
             </li>
           ))
         }
-        <li class='toggle-item'>
-          <button
-            class='theme-toggle'
-            id='personal-theme-toggle'
-            type='button'
-            aria-label='Toggle color theme'
-            data-tip='Theme'
-          >
-            <Icon name='moon' class='icon-moon' />
-            <Icon name='sun' class='icon-sun' />
-          </button>
-        </li>
       </ul>
-      <p class='place'><Icon name='location' />Minneapolis, MN · <a href='/en/blog'>Blog</a></p>
     </div>
-  </header>
+    <figure class='portrait'>
+      <Image
+        src={avatar}
+        alt='Portrait of Anhao Li'
+        width={320}
+        height={320}
+        densities={[1, 2]}
+        loading='eager'
+      />
+    </figure>
+  </section>
 
-  <main class='content' id='main-content'>
-    <section id='about' class='section' aria-label='About'>
-      <h2 class='section-label'>About</h2>
-      <div class='about-text reveal'>
-        <p>
-          I'm a Computer Science undergraduate at the
-          <a href={umnUrl} target='_blank' rel='noreferrer'>University of Minnesota Twin Cities</a>.
-          I'm interested in how an agent can <strong>generate its own harder problems</strong>,
-          check its own work, and learn from what it gets right, so that it keeps getting better
-          without a human writing every task.
-        </p>
-        <p>
-          Lately that has meant building verification-driven pipelines that synthesize
-          long-horizon terminal tasks, and benchmarks that grade partial progress instead of a
-          single pass/fail. Before research, I spent about ten years on algorithm contests, from
-          NOI and USACO to the <strong>ICPC World Finals</strong>, and I now coach the UMN team.
-        </p>
-        <p>
-          Happy to talk about agents, evaluation, or contest problems:
-          <a href={`mailto:${email}`}>{email}</a>.
-        </p>
-      </div>
-    </section>
+  <section class='section' id='about'>
+    <h2 class='section-title'>About</h2>
+    <div class='section-body about'>
+      <p>
+        I'm a Computer Science undergraduate at the University of Minnesota Twin Cities. I'm
+        interested in how an agent can generate its own harder problems, check its own work, and
+        learn from what it gets right, so that it keeps getting better without a human writing
+        every task.
+      </p>
+      <p>
+        Lately that has meant verification-driven pipelines that synthesize long-horizon terminal
+        tasks, and benchmarks that grade partial progress instead of a single pass/fail. Before
+        research, I spent about ten years on algorithm contests, from NOI and USACO to the ICPC
+        World Finals, and I now coach the UMN team.
+      </p>
+    </div>
+  </section>
 
-    <section id='research' class='section'>
-      <h2 class='section-label'>Research Interests</h2>
-      <div class='interest-grid'>
+  <section class='section' id='research'>
+    <h2 class='section-title'>Research</h2>
+    <div class='section-body'>
+      <ol class='interests'>
         {
           interests.map((item, index) => (
-            <article class='interest glow-card reveal' style={`--d: ${index * 90}ms`}>
-              <div class='interest-head'>
-                <span class='interest-icon'>
-                  <svg
-                    viewBox='0 0 24 24'
-                    fill='none'
-                    stroke='currentColor'
-                    stroke-width='1.6'
-                    stroke-linecap='round'
-                    stroke-linejoin='round'
-                    aria-hidden='true'
-                    set:html={item.icon}
-                  />
-                </span>
-                <span class='interest-num'>0{index + 1}</span>
-              </div>
-              <h3>
-                {item.title}
-                {item.short && <span class='pill'>{item.short}</span>}
-              </h3>
+            <li>
+              <span class='index'>0{index + 1}</span>
+              <h3>{item.title}</h3>
               <p>{item.body}</p>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-
-    <section id='news' class='section'>
-      <h2 class='section-label'>News</h2>
-      <ol class='news dim-list'>
-        {
-          news.map((item, index) => (
-            <li class='reveal' style={`--d: ${Math.min(index, 5) * 50}ms`}>
-              <time>{item.date}</time>
-              <span class:list={['news-tag', `tag-${item.tag.toLowerCase()}`]}>{item.tag}</span>
-              <p set:html={item.html} />
             </li>
           ))
         }
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section id='publications' class='section'>
-      <h2 class='section-label'>Publications</h2>
-      <div class='papers dim-list'>
-        {
-          publications.map((publication) => (
-            <article class='paper glow-card reveal'>
-              <a
-                class='paper-thumb'
-                href={publication.project}
-                target='_blank'
-                rel='noreferrer'
-                aria-label={`Project page for ${publication.title}`}
-              >
-                <Image
-                  src={publication.image}
-                  alt={publication.imageAlt}
-                  class:list={['paper-image', `fit-${publication.imageFit}`]}
-                  width={640}
-                  loading='lazy'
-                />
-              </a>
-              <div class='paper-body'>
+  <section class='section' id='publications'>
+    <h2 class='section-title'>Publications</h2>
+    <div class='section-body'>
+      {
+        publications.map((publication) => (
+          <article class='paper'>
+            <a
+              class='paper-thumb'
+              href={publication.project}
+              target='_blank'
+              rel='noreferrer'
+              aria-label={`Project page for ${publication.title}`}
+            >
+              <Image
+                src={publication.image}
+                alt={publication.imageAlt}
+                class:list={['paper-image', `fit-${publication.imageFit}`]}
+                width={560}
+                loading='lazy'
+              />
+            </a>
+            <div class='paper-text'>
+              <h3 class='paper-title'>
+                <a href={publication.paper} target='_blank' rel='noreferrer'>
+                  {publication.title}
+                </a>
+              </h3>
+              <p class='paper-authors'>
+                {publication.authors.map((author, index) => (
+                  <>
+                    {author === 'Anhao Li' ? <span class='me'>{author}</span> : author}
+                    {index < publication.authors.length - 1 ? ', ' : ''}
+                  </>
+                ))}
+              </p>
+              <p class='paper-meta'>
                 <span class='venue'>{publication.venue}</span>
-                <h3 class='paper-title'>
-                  <a href={publication.paper} target='_blank' rel='noreferrer'>
-                    {publication.title}{'\u00a0'}<svg class='arrow' viewBox='0 0 16 16' aria-hidden='true'>
-                      <path
-                        d='M5 11 11 5M6 5h5v5'
-                        fill='none'
-                        stroke='currentColor'
-                        stroke-width='1.5'
-                        stroke-linecap='round'
-                        stroke-linejoin='round'
-                      />
-                    </svg>
-                  </a>
-                </h3>
-                <p class='paper-authors'>
-                  {publication.authors.map((author, index) => (
-                    <>
-                      {author === 'Anhao Li' ? <span class='me'>{author}</span> : author}
-                      {index < publication.authors.length - 1 ? ', ' : ''}
-                    </>
-                  ))}
-                </p>
-                <p class='paper-summary'>{publication.summary}</p>
-                <p class='paper-links'>
-                  <a href={publication.paper} target='_blank' rel='noreferrer'>
-                    Paper
-                  </a>
-                  <a href={publication.project} target='_blank' rel='noreferrer'>
-                    Project
-                  </a>
-                </p>
-              </div>
-            </article>
+                <a href={publication.paper} target='_blank' rel='noreferrer'>
+                  Paper ↗
+                </a>
+                <a href={publication.project} target='_blank' rel='noreferrer'>
+                  Project ↗
+                </a>
+              </p>
+              <p class='paper-summary'>{publication.summary}</p>
+            </div>
+          </article>
+        ))
+      }
+      <p class='more'>
+        <a href={scholarUrl} target='_blank' rel='noreferrer'>All papers on Google Scholar ↗</a>
+      </p>
+    </div>
+  </section>
+
+  <section class='section' id='news'>
+    <h2 class='section-title'>News</h2>
+    <div class='section-body'>
+      <ul class='rows'>
+        {
+          news.map((item) => (
+            <li>
+              <time>{item.date}</time>
+              <p set:html={item.html} />
+            </li>
           ))
         }
-      </div>
-      <a class='more-link' href={scholarUrl} target='_blank' rel='noreferrer'>
-        Full list on Google Scholar <span aria-hidden='true'>→</span>
-      </a>
-    </section>
+      </ul>
+    </div>
+  </section>
 
-    <section id='honors' class='section'>
-      <h2 class='section-label'>Honors &amp; Awards</h2>
-      <ol class='rows dim-list'>
+  <section class='section split' id='honors'>
+    <div>
+      <h2 class='section-title'>Honors</h2>
+      <ul class='rows compact'>
         {
           honors.map((item) => (
-            <li class='reveal'>
+            <li>
               <time>{item.date}</time>
               <div>
-                <p class='row-title'>
-                  <span class:list={['medal', `medal-${item.medal}`]} aria-hidden='true' />
-                  {item.title}
-                </p>
+                <p class='row-title'>{item.title}</p>
                 {item.detail && <p class='row-detail'>{item.detail}</p>}
               </div>
             </li>
           ))
         }
-      </ol>
-    </section>
-
-    <section id='experience' class='section'>
-      <h2 class='section-label'>Education &amp; Experience</h2>
-      <ol class='rows timeline dim-list'>
+      </ul>
+    </div>
+    <div id='experience'>
+      <h2 class='section-title'>Experience</h2>
+      <ul class='rows compact'>
         {
           experience.map((item) => (
-            <li class='reveal'>
+            <li>
               <time>{item.date}</time>
               <div>
                 <p class='row-title'>{item.title}</p>
-                <p class='row-org'>
-                  {item.href ? (
-                    <a href={item.href} target='_blank' rel='noreferrer'>
-                      {item.org}
-                    </a>
-                  ) : (
-                    item.org
-                  )}
-                </p>
                 <p class='row-detail'>{item.detail}</p>
               </div>
             </li>
           ))
         }
-      </ol>
-    </section>
+      </ul>
+    </div>
+  </section>
 
-    <section id='writing' class='section'>
-      <h2 class='section-label'>Writing</h2>
-      <p class='section-note reveal'>
-        Contest write-ups, technical notes, and the occasional reflection, in English and Chinese.
-      </p>
-      <ul class='posts dim-list'>
+  <section class='section' id='writing'>
+    <h2 class='section-title'>Writing</h2>
+    <div class='section-body'>
+      <ul class='posts'>
         {
           recentPosts.map((post) => (
-            <li class='reveal'>
+            <li>
               <a href={`/en/blog/${post.id}`}>
-                <time>{formatMonth(post.data.publishDate)}</time>
                 <span class='post-title'>{post.data.title}</span>
-                <svg class='arrow' viewBox='0 0 16 16' aria-hidden='true'>
-                  <path
-                    d='M5 11 11 5M6 5h5v5'
-                    fill='none'
-                    stroke='currentColor'
-                    stroke-width='1.5'
-                    stroke-linecap='round'
-                    stroke-linejoin='round'
-                  />
-                </svg>
+                <time>{formatMonth(post.data.publishDate)}</time>
               </a>
             </li>
           ))
         }
       </ul>
-      <a class='more-link' href='/en/blog'>All posts <span aria-hidden='true'>→</span></a>
-    </section>
+      <p class='more'><a href='/en/blog'>All posts →</a></p>
+    </div>
+  </section>
+</main>
 
-    <footer class='page-footer'>
-      <p>
-        Reach me at <a href={`mailto:${email}`}>{email}</a> or
-        <a href={`mailto:${personalEmail}`}>{personalEmail}</a>.
-      </p>
-      <p class='colophon'>
-        © {new Date().getFullYear()} Anhao Li · Built with Astro, set in Geist &amp; Instrument Serif.
-      </p>
-    </footer>
-  </main>
-</div>
+<footer class='page-footer'>
+  <div class='footer-inner'>
+    <p>© {new Date().getFullYear()} Anhao Li</p>
+    <p>
+      <a href={`mailto:${email}`}>{email}</a>
+      <span aria-hidden='true'>·</span>
+      <a href={`mailto:${personalEmail}`}>{personalEmail}</a>
+    </p>
+  </div>
+</footer>
 
 <script is:inline type='application/ld+json' set:html={jsonLd} />
 
 <script>
   const root = document.documentElement
-
-  // Theme toggle.
   document.querySelector('#personal-theme-toggle')?.addEventListener('click', () => {
     const nextTheme = root.classList.contains('dark') ? 'light' : 'dark'
     try {
@@ -568,63 +466,12 @@ const jsonLd = JSON.stringify({
     root.classList.toggle('dark', nextTheme === 'dark')
     document
       .querySelectorAll('meta[name="theme-color"]')
-      .forEach((meta) => meta.setAttribute('content', nextTheme === 'dark' ? '#08090e' : '#f7f7f5'))
+      .forEach((meta) => meta.setAttribute('content', nextTheme === 'dark' ? '#0a0a0a' : '#ffffff'))
   })
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const finePointer = window.matchMedia('(pointer: fine)').matches
-
-  // Cursor spotlight on the page, and a local glow inside each card.
-  if (finePointer && !reduceMotion) {
-    let frame = 0
-    window.addEventListener(
-      'pointermove',
-      (event) => {
-        cancelAnimationFrame(frame)
-        frame = requestAnimationFrame(() => {
-          root.style.setProperty('--mx', `${event.clientX}px`)
-          root.style.setProperty('--my', `${event.clientY}px`)
-        })
-      },
-      { passive: true }
-    )
-    document.querySelectorAll<HTMLElement>('.glow-card').forEach((card) => {
-      card.addEventListener('pointermove', (event) => {
-        const rect = card.getBoundingClientRect()
-        card.style.setProperty('--cx', `${event.clientX - rect.left}px`)
-        card.style.setProperty('--cy', `${event.clientY - rect.top}px`)
-      })
-    })
-  }
-
-  // Fade sections in as they enter the viewport.
-  const revealer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        entry.target.classList.add('is-visible')
-        revealer.unobserve(entry.target)
-      }
-    },
-    { rootMargin: '0px 0px -8% 0px' }
-  )
-  document.querySelectorAll('.reveal').forEach((el) => revealer.observe(el))
-  root.classList.add('js-reveal')
-
-  // Mark the nav item for the section in view.
-  const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.side-nav a')]
-  const tracker = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        navLinks.forEach((link) =>
-          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`)
-        )
-      }
-    },
-    { rootMargin: '-35% 0px -60% 0px' }
-  )
-  document.querySelectorAll('.content .section').forEach((section) => tracker.observe(section))
+  const onScroll = () => root.classList.toggle('scrolled', window.scrollY > 8)
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
 </script>
 
 <style>
@@ -634,8 +481,8 @@ const jsonLd = JSON.stringify({
     left: 0.75rem;
     z-index: 100;
     padding: 0.6rem 0.9rem;
-    border: 1px solid var(--home-border);
-    border-radius: 0.6rem;
+    border: 1px solid var(--home-line);
+    border-radius: 0.5rem;
     background: var(--home-background);
     color: var(--home-foreground);
     transform: translateY(-150%);
@@ -649,387 +496,99 @@ const jsonLd = JSON.stringify({
     color: inherit;
   }
 
-  /* === Backdrop === */
+  /* === Header === */
 
-  .backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .aurora {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    will-change: transform;
-  }
-
-  .aurora-1 {
-    top: -18%;
-    left: -10%;
-    width: 55vw;
-    height: 55vw;
-    background: var(--home-glow-1);
-    animation: drift-1 26s ease-in-out infinite alternate;
-  }
-
-  .aurora-2 {
-    top: 10%;
-    right: -15%;
-    width: 45vw;
-    height: 45vw;
-    background: var(--home-glow-2);
-    animation: drift-2 32s ease-in-out infinite alternate;
-  }
-
-  .aurora-3 {
-    bottom: -25%;
-    left: 25%;
-    width: 50vw;
-    height: 40vw;
-    background: var(--home-glow-3);
-    animation: drift-3 38s ease-in-out infinite alternate;
-  }
-
-  @keyframes drift-1 {
-    to {
-      transform: translate(8vw, 6vh) scale(1.1);
-    }
-  }
-
-  @keyframes drift-2 {
-    to {
-      transform: translate(-10vw, 10vh) scale(0.92);
-    }
-  }
-
-  @keyframes drift-3 {
-    to {
-      transform: translate(-6vw, -8vh) scale(1.08);
-    }
-  }
-
-  .dots {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(var(--home-faint) 1px, transparent 1px);
-    background-size: 26px 26px;
-    opacity: 0.35;
-    mask-image: radial-gradient(ellipse 70% 55% at 30% 20%, #000 0%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 30% 20%, #000 0%, transparent 75%);
-  }
-
-  .grain {
-    position: absolute;
-    inset: -50%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity: var(--home-grain);
-    mix-blend-mode: overlay;
-  }
-
-  .spotlight {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    background: radial-gradient(
-      600px circle at var(--mx, -100vw) var(--my, -100vh),
-      var(--home-spot),
-      transparent 70%
-    );
-    pointer-events: none;
-  }
-
-  /* === Shell: sticky intro on the left, content on the right === */
-
-  .shell {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    max-width: 1200px;
-    min-height: 100vh;
-    margin: 0 auto;
-    padding: 0 3rem;
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    gap: 4.5rem;
-  }
-
-  .intro {
+  .masthead {
     position: sticky;
     top: 0;
-    display: flex;
-    height: 100vh;
-    padding: 5.5rem 0 3.5rem;
-    flex-direction: column;
-    justify-content: space-between;
+    z-index: 20;
+    border-bottom: 1px solid transparent;
+    background: color-mix(in srgb, var(--home-background) 88%, transparent);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    transition: border-color 0.2s ease;
   }
 
-  .identity {
+  :global(.scrolled) .masthead {
+    border-bottom-color: var(--home-line);
+  }
+
+  .masthead-inner,
+  .page,
+  .footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-right: 2.5rem;
+    padding-left: 2.5rem;
+  }
+
+  .masthead-inner {
     display: flex;
+    height: 4rem;
     align-items: center;
-    gap: 1rem;
+    gap: 2rem;
   }
 
-  /* A slowly turning gradient ring around the portrait. */
-  .avatar-ring {
-    position: relative;
-    width: 76px;
-    height: 76px;
-    padding: 2px;
-    flex: none;
-    border-radius: 50%;
-    background: conic-gradient(
-      from var(--ring-angle, 0deg),
-      #6366f1,
-      #a855f7,
-      #14b8a6,
-      #f59e0b,
-      #6366f1
-    );
-    animation: ring-spin 8s linear infinite;
-  }
-
-  @property --ring-angle {
-    syntax: '<angle>';
-    inherits: false;
-    initial-value: 0deg;
-  }
-
-  @keyframes ring-spin {
-    to {
-      --ring-angle: 360deg;
-    }
-  }
-
-  .avatar {
-    display: block;
-    width: 72px;
-    height: 72px;
-    border: 3px solid var(--home-background);
-    border-radius: 50%;
-    object-fit: cover;
-  }
-
-  .status {
+  .wordmark {
     display: inline-flex;
-    padding: 0.3rem 0.75rem 0.3rem 0.6rem;
     align-items: center;
-    gap: 0.5rem;
-    border: 1px solid var(--home-border);
-    border-radius: 999px;
-    background: var(--home-card);
-    color: var(--home-text);
-    font-size: 0.78rem;
-    backdrop-filter: blur(8px);
-  }
-
-  .status-dot {
-    position: relative;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #22c55e;
-  }
-
-  .status-dot::after {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: #22c55e;
-    content: '';
-    animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-
-  @keyframes ping {
-    75%,
-    100% {
-      opacity: 0;
-      transform: scale(2.6);
-    }
-  }
-
-  .name {
-    margin: 2.25rem 0 0;
-    font-family: var(--home-display);
-    font-size: clamp(3rem, 5.6vw, 4.6rem);
-    font-weight: 600;
-    letter-spacing: -0.045em;
-    line-height: 0.98;
-  }
-
-  .name a {
-    background: linear-gradient(
-      120deg,
-      var(--home-foreground) 0%,
-      var(--home-foreground) 45%,
-      var(--home-accent) 75%,
-      var(--home-accent-2) 100%
-    );
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    text-decoration: none;
-  }
-
-  .tagline {
-    margin: 1.1rem 0 0;
+    gap: 0.6rem;
     color: var(--home-foreground);
-    font-family: var(--home-serif);
-    font-size: clamp(1.55rem, 2.3vw, 1.95rem);
-    letter-spacing: -0.005em;
-    line-height: 1.2;
-  }
-
-  .tagline em {
-    background: linear-gradient(100deg, var(--home-accent), var(--home-accent-2));
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    font-style: italic;
-    padding-right: 0.08em;
-  }
-
-  .intro-sub {
-    max-width: 23rem;
-    margin: 1rem 0 0;
-    color: var(--home-text);
     font-size: 0.95rem;
-    line-height: 1.6;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
   }
 
-  /* Vertical nav: the line grows and the label lights up for the active section. */
-  .side-nav {
-    margin-top: 3rem;
+  .wordmark img {
+    display: block;
   }
 
-  .side-nav ul {
-    display: grid;
-    margin: 0;
+  .nav-links {
+    display: flex;
+    margin: 0 0 0 auto;
     padding: 0;
-    gap: 0.15rem;
+    gap: 1.75rem;
     list-style: none;
   }
 
-  .side-nav a {
-    display: inline-flex;
-    padding: 0.4rem 0;
-    align-items: center;
-    gap: 0.75rem;
+  .nav-links a {
     color: var(--home-muted);
-    font-size: 0.74rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
+    font-size: 0.9rem;
     text-decoration: none;
-    text-transform: uppercase;
+    transition: color 0.15s ease;
   }
 
-  .nav-index {
-    font-family: var(--home-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0;
-    opacity: 0.7;
-  }
-
-  .nav-line {
-    width: 1.75rem;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.6;
-    transition:
-      width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-      background-color 0.3s ease;
-  }
-
-  .side-nav a:hover,
-  .side-nav a:focus-visible,
-  .side-nav a.active {
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
     color: var(--home-foreground);
   }
 
-  .side-nav a:hover .nav-line,
-  .side-nav a:focus-visible .nav-line,
-  .side-nav a.active .nav-line {
-    width: 4rem;
-    background: linear-gradient(90deg, var(--home-accent), var(--home-accent-2));
-    opacity: 1;
-  }
-
-  .socials {
-    display: flex;
-    margin: 0;
-    padding: 0;
-    align-items: center;
-    gap: 0.4rem;
-    list-style: none;
-  }
-
-  .socials a,
   .theme-toggle {
-    position: relative;
     display: grid;
-    width: 2.4rem;
-    height: 2.4rem;
+    width: 2rem;
+    height: 2rem;
     padding: 0;
     place-items: center;
-    border: 1px solid var(--home-border);
-    border-radius: 0.8rem;
-    background: var(--home-card);
-    color: var(--home-text);
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--home-muted);
     cursor: pointer;
-    backdrop-filter: blur(8px);
     transition:
-      color 0.2s ease,
-      border-color 0.2s ease,
-      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 0.25s ease;
+      color 0.15s ease,
+      background-color 0.15s ease;
   }
 
-  .socials a:hover,
-  .socials a:focus-visible,
   .theme-toggle:hover,
   .theme-toggle:focus-visible {
-    border-color: color-mix(in srgb, var(--home-accent) 50%, var(--home-border));
+    background: var(--home-subtle);
     color: var(--home-foreground);
-    box-shadow: 0 10px 24px -12px var(--home-accent);
-    transform: translateY(-3px);
   }
 
-  /* Small label above each icon on hover. */
-  [data-tip]::after {
-    position: absolute;
-    bottom: calc(100% + 0.5rem);
-    left: 50%;
-    padding: 0.2rem 0.5rem;
-    border-radius: 0.4rem;
-    background: var(--home-foreground);
-    color: var(--home-background);
-    content: attr(data-tip);
-    font-size: 0.7rem;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, 4px);
-    transition:
-      opacity 0.2s ease,
-      transform 0.2s ease;
-  }
-
-  [data-tip]:hover::after,
-  [data-tip]:focus-visible::after {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-
-  .socials :global(svg) {
-    width: 1.05rem;
-    height: 1.05rem;
-  }
-
-  .toggle-item {
-    margin-left: 0.4rem;
-    padding-left: 0.8rem;
-    border-left: 1px solid var(--home-border);
+  .theme-toggle :global(svg) {
+    width: 1rem;
+    height: 1rem;
   }
 
   .theme-toggle :global(.icon-sun),
@@ -1041,377 +600,236 @@ const jsonLd = JSON.stringify({
     display: block;
   }
 
-  .linkedin-mark {
+  /* === Hero === */
+
+  .hero {
     display: grid;
-    width: 1.05rem;
-    height: 1.05rem;
-    place-items: center;
-    border-radius: 3px;
-    background: currentColor;
-  }
-
-  .linkedin-mark::after {
-    color: var(--home-background);
-    content: 'in';
-    font:
-      800 0.62rem/1 Arial,
-      sans-serif;
-  }
-
-  .place {
-    display: flex;
-    margin: 1.1rem 0 0;
+    padding: 7rem 0 6rem;
+    grid-template-columns: minmax(0, 1fr) 320px;
     align-items: center;
-    gap: 0.4rem;
+    gap: 5rem;
+    animation: fade-in 0.6s ease both;
+  }
+
+  .name {
+    margin: 0;
+    color: var(--home-foreground);
+    font-size: clamp(3.25rem, 7vw, 5.25rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+
+  .statement {
+    max-width: 34rem;
+    margin: 2rem 0 0;
     color: var(--home-muted);
-    font-size: 0.8rem;
+    font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+    font-weight: 450;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
   }
 
-  .place a {
-    text-decoration: underline;
-    text-decoration-color: var(--home-faint);
-    text-underline-offset: 3px;
-  }
-
-  .place a:hover {
+  .statement span {
     color: var(--home-foreground);
   }
 
-  .place :global(svg) {
-    width: 0.85rem;
-    height: 0.85rem;
+  .affiliation {
+    margin: 1.25rem 0 0;
+    color: var(--home-text);
+    font-size: 1rem;
   }
 
-  /* === Content === */
-
-  .content {
-    min-width: 0;
-    padding: 5.5rem 0 3rem;
+  .affiliation a,
+  .about a,
+  .rows p :global(a),
+  .footer-inner a {
+    color: var(--home-foreground);
+    text-decoration: underline;
+    text-decoration-color: var(--home-underline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition:
+      color 0.15s ease,
+      text-decoration-color 0.15s ease;
   }
+
+  .affiliation a:hover,
+  .rows p :global(a:hover),
+  .footer-inner a:hover {
+    color: var(--home-accent);
+    text-decoration-color: var(--home-accent);
+  }
+
+  .hero-links {
+    display: flex;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.75rem;
+    list-style: none;
+  }
+
+  .hero-links a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.2rem;
+    color: var(--home-foreground);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .ne {
+    color: var(--home-muted);
+    font-size: 0.8em;
+    transition:
+      color 0.15s ease,
+      transform 0.2s ease;
+  }
+
+  .hero-links a:hover {
+    color: var(--home-accent);
+  }
+
+  .hero-links a:hover .ne {
+    color: var(--home-accent);
+    transform: translate(2px, -2px);
+  }
+
+  .portrait {
+    margin: 0;
+  }
+
+  .portrait :global(img) {
+    display: block;
+    width: 320px;
+    height: 320px;
+    border-radius: 28px;
+    object-fit: cover;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 6%),
+      0 24px 48px -24px rgb(0 0 0 / 25%);
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  /* === Sections: title on the left, content on the right === */
 
   .section {
-    margin-bottom: 6rem;
+    display: grid;
+    padding: 4.5rem 0;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 2.5rem;
+    border-top: 1px solid var(--home-line);
     scroll-margin-top: 4rem;
   }
 
-  .section-label {
-    display: flex;
-    margin: 0 0 1.5rem;
-    align-items: center;
-    gap: 0.9rem;
+  .section-title {
+    margin: 0;
     color: var(--home-foreground);
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
-  .section-label::before {
-    width: 6px;
-    height: 6px;
-    border-radius: 2px;
-    background: linear-gradient(135deg, var(--home-accent), var(--home-accent-2));
-    content: '';
-    transform: rotate(45deg);
-  }
-
-  .section-label::after {
-    height: 1px;
-    flex: 1;
-    background: linear-gradient(90deg, var(--home-border), transparent);
-    content: '';
-  }
-
-  .content :global(p a),
-  .page-footer a {
-    color: var(--home-foreground);
-    font-weight: 500;
-    text-decoration: none;
-    background-image: linear-gradient(90deg, var(--home-accent), var(--home-accent-2));
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    background-size: 100% 1px;
-    transition:
-      background-size 0.3s ease,
-      color 0.2s ease;
-  }
-
-  .content :global(p a:hover),
-  .page-footer a:hover {
-    color: var(--home-accent);
-    background-size: 100% 2px;
-  }
-
-  .content :global(strong) {
-    color: var(--home-foreground);
-    font-weight: 600;
-  }
-
-  .about-text {
-    font-size: 1.02rem;
-    line-height: 1.8;
-  }
-
-  .about-text p {
-    margin: 0 0 1.15rem;
-  }
-
-  .section-note {
-    margin: -0.5rem 0 1.25rem;
-    color: var(--home-muted);
-    font-size: 0.92rem;
-  }
-
-  /* Cards with a cursor-following glow and a gradient edge on hover. */
-  .glow-card {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    border: 1px solid var(--home-border);
-    border-radius: 1.1rem;
-    background: var(--home-card);
-    backdrop-filter: blur(12px);
-    transition:
-      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-      background-color 0.3s ease,
-      box-shadow 0.35s ease;
-  }
-
-  .glow-card::before {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(
-      380px circle at var(--cx, 50%) var(--cy, 0%),
-      color-mix(in srgb, var(--home-accent) 14%, transparent),
-      transparent 65%
-    );
-    content: '';
-    opacity: 0;
-    transition: opacity 0.35s ease;
-  }
-
-  .glow-card::after {
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    background: radial-gradient(
-      260px circle at var(--cx, 50%) var(--cy, 0%),
-      var(--home-accent),
-      transparent 70%
-    );
-    content: '';
-    mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s ease;
-  }
-
-  .glow-card:hover {
-    background: var(--home-card-hover);
-    box-shadow: 0 24px 48px -32px var(--home-shadow);
-    transform: translateY(-3px);
-  }
-
-  .glow-card:hover::before,
-  .glow-card:hover::after {
-    opacity: 1;
-  }
-
-  /* === Research interests === */
-
-  .interest-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.9rem;
-  }
-
-  .interest {
-    padding: 1.35rem 1.35rem 1.25rem;
-  }
-
-  .interest:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .interest-head {
-    display: flex;
-    margin-bottom: 1.1rem;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .interest-icon {
-    display: grid;
-    width: 2.4rem;
-    height: 2.4rem;
-    place-items: center;
-    border: 1px solid color-mix(in srgb, var(--home-accent) 30%, var(--home-border));
-    border-radius: 0.75rem;
-    background: color-mix(in srgb, var(--home-accent) 10%, transparent);
-    color: var(--home-accent);
-  }
-
-  .interest-icon svg {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-
-  .interest-num {
-    color: var(--home-faint);
-    font-family: var(--home-serif);
-    font-size: 1.6rem;
-    font-style: italic;
-    line-height: 1;
-  }
-
-  .interest h3 {
-    display: flex;
-    margin: 0 0 0.45rem;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--home-foreground);
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
 
-  .pill {
-    padding: 0.08rem 0.5rem;
-    border: 1px solid var(--home-border);
-    border-radius: 999px;
-    color: var(--home-muted);
-    font-family: var(--home-mono);
-    font-size: 0.66rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
+  .section-body {
+    min-width: 0;
   }
 
-  .interest p {
-    margin: 0;
+  .about p {
+    max-width: 44rem;
+    margin: 0 0 1.25rem;
     color: var(--home-text);
-    font-size: 0.9rem;
-    line-height: 1.65;
+    font-size: 1.1rem;
+    line-height: 1.75;
   }
 
-  /* === Lists: hovering one item dims its siblings === */
-
-  @media (hover: hover) {
-    .dim-list:hover > :not(:hover) {
-      opacity: 0.45;
-    }
+  .about p:last-child {
+    margin-bottom: 0;
   }
 
-  .dim-list > * {
-    transition: opacity 0.3s ease;
-  }
-
-  .news {
+  /* Research: three columns split by hairlines. */
+  .interests {
+    display: grid;
     margin: 0;
     padding: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     list-style: none;
   }
 
-  .news li {
-    display: grid;
-    padding: 0.85rem 0.9rem;
-    grid-template-columns: 4.6rem 4.4rem minmax(0, 1fr);
-    align-items: baseline;
-    gap: 0.75rem;
-    border-radius: 0.8rem;
-    transition:
-      opacity 0.3s ease,
-      background-color 0.25s ease;
+  .interests li {
+    padding: 0 1.5rem;
+    border-left: 1px solid var(--home-line);
   }
 
-  .news li:hover {
-    background: var(--home-card-hover);
+  .interests li:first-child {
+    padding-left: 0;
+    border-left: none;
   }
 
-  .news time,
-  .rows time,
-  .posts time {
+  .interests .index {
     color: var(--home-muted);
     font-family: var(--home-mono);
-    font-size: 0.76rem;
-    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+  }
+
+  .interests h3 {
+    margin: 1.75rem 0 0.6rem;
+    color: var(--home-foreground);
+    font-size: 1.08rem;
     white-space: nowrap;
-  }
-
-  .news-tag {
-    justify-self: start;
-    padding: 0.05rem 0.5rem;
-    border-radius: 999px;
-    font-size: 0.68rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    --tag: var(--home-accent);
-    background: color-mix(in srgb, var(--tag) 13%, transparent);
-    color: var(--tag);
+    letter-spacing: -0.02em;
+    line-height: 1.3;
   }
 
-  .tag-icpc {
-    --tag: var(--home-warm);
-  }
-
-  .tag-work {
-    --tag: var(--home-accent-2);
-  }
-
-  .tag-school {
-    --tag: #ec4899;
-  }
-
-  .news p {
+  .interests p {
     margin: 0;
-    font-size: 0.94rem;
+    font-size: 0.93rem;
+    line-height: 1.65;
   }
 
-  /* === Publications === */
-
-  .papers {
-    display: grid;
-    gap: 1rem;
-  }
-
+  /* Publications */
   .paper {
     display: grid;
-    padding: 1rem;
-    grid-template-columns: 11.5rem minmax(0, 1fr);
-    gap: 1.25rem;
-    align-items: start;
+    padding-bottom: 2.5rem;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .paper + .paper {
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--home-line);
   }
 
   .paper-thumb {
     display: block;
     overflow: hidden;
-    border: 1px solid var(--home-border);
-    border-radius: 0.75rem;
+    border: 1px solid var(--home-line);
+    border-radius: 12px;
     background: #ffffff;
   }
 
   .paper-image {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
-    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    aspect-ratio: 3 / 2;
+    transition: transform 0.4s ease;
   }
 
-  .paper:hover .paper-image {
-    transform: scale(1.05);
+  .paper-thumb:hover .paper-image {
+    transform: scale(1.03);
   }
 
   .fit-contain {
-    padding: 0.4rem;
+    padding: 0.5rem;
     object-fit: contain;
   }
 
@@ -1420,118 +838,77 @@ const jsonLd = JSON.stringify({
     object-position: top left;
   }
 
-  .venue {
-    display: inline-block;
-    margin-bottom: 0.5rem;
-    padding: 0.08rem 0.55rem;
-    border: 1px solid color-mix(in srgb, var(--home-accent) 35%, transparent);
-    border-radius: 999px;
-    color: var(--home-accent);
-    font-family: var(--home-mono);
-    font-size: 0.68rem;
-    font-weight: 500;
-  }
-
   .paper-title {
-    margin: 0 0 0.45rem;
-    font-size: 1rem;
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     line-height: 1.4;
   }
 
   .paper-title a {
     color: var(--home-foreground);
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 0.15s ease;
   }
 
   .paper-title a:hover {
     color: var(--home-accent);
   }
 
-  .arrow {
-    display: inline-block;
-    width: 0.85em;
-    height: 0.85em;
-    vertical-align: -0.05em;
-    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .paper:hover .arrow,
-  .posts a:hover .arrow {
-    transform: translate(2px, -2px);
-  }
-
   .paper-authors {
-    margin: 0 0 0.55rem;
+    margin: 0 0 0.6rem;
     color: var(--home-muted);
-    font-size: 0.82rem;
+    font-size: 0.88rem;
     line-height: 1.55;
   }
 
   .me {
     color: var(--home-foreground);
-    font-weight: 600;
-  }
-
-  .paper-summary {
-    margin: 0 0 0.8rem;
-    font-size: 0.88rem;
-    line-height: 1.6;
-  }
-
-  .paper-links {
-    display: flex;
-    margin: 0;
-    gap: 0.45rem;
-  }
-
-  .content .paper-links a {
-    padding: 0.22rem 0.75rem;
-    border: 1px solid var(--home-border);
-    border-radius: 999px;
-    background: none;
-    color: var(--home-text);
-    font-size: 0.76rem;
     font-weight: 500;
-    transition:
-      color 0.2s ease,
-      border-color 0.2s ease,
-      background-color 0.2s ease;
   }
 
-  .content .paper-links a:hover {
-    border-color: transparent;
-    background: var(--home-foreground);
-    color: var(--home-background);
+  .paper-meta {
+    display: flex;
+    margin: 0 0 0.75rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1.25rem;
+    font-size: 0.85rem;
   }
 
-  .more-link {
-    display: inline-flex;
-    margin-top: 1.25rem;
-    align-items: center;
-    gap: 0.35rem;
+  .venue {
+    color: var(--home-text);
+    font-family: var(--home-mono);
+    font-size: 0.78rem;
+  }
+
+  .paper-meta a,
+  .more a {
     color: var(--home-foreground);
-    font-size: 0.88rem;
     font-weight: 500;
     text-decoration: none;
+    transition: color 0.15s ease;
   }
 
-  .more-link span {
-    transition: transform 0.25s ease;
-  }
-
-  .more-link:hover {
+  .paper-meta a:hover,
+  .more a:hover {
     color: var(--home-accent);
   }
 
-  .more-link:hover span {
-    transform: translateX(4px);
+  .paper-summary {
+    max-width: 40rem;
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.65;
   }
 
-  /* === Honors and experience === */
+  .more {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+  }
 
+  /* Date | text rows */
   .rows {
     margin: 0;
     padding: 0;
@@ -1540,114 +917,63 @@ const jsonLd = JSON.stringify({
 
   .rows li {
     display: grid;
-    padding: 0.85rem 0.9rem;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    gap: 1rem;
-    border-radius: 0.8rem;
-    transition:
-      opacity 0.3s ease,
-      background-color 0.25s ease;
+    padding: 0.95rem 0;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--home-line);
   }
 
-  .rows li:hover {
-    background: var(--home-card-hover);
+  .rows li:first-child {
+    padding-top: 0;
+  }
+
+  .rows li:last-child {
+    border-bottom: none;
   }
 
   .rows time {
-    padding-top: 0.18rem;
+    padding-top: 0.15rem;
+    color: var(--home-muted);
+    font-family: var(--home-mono);
+    font-size: 0.78rem;
+    white-space: nowrap;
   }
 
   .rows p {
     margin: 0;
+    font-size: 0.96rem;
+  }
+
+  .rows :global(strong) {
+    color: var(--home-foreground);
+    font-weight: 600;
+  }
+
+  .compact li {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
   }
 
   .row-title {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
     color: var(--home-foreground);
-    font-size: 0.95rem;
     font-weight: 500;
   }
 
-  .row-org {
-    color: var(--home-text);
+  .rows .row-detail {
+    color: var(--home-muted);
     font-size: 0.88rem;
   }
 
-  .row-detail {
-    color: var(--home-muted);
-    font-size: 0.86rem;
+  /* Honors and experience side by side. */
+  .split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem;
   }
 
-  .medal {
-    width: 0.6rem;
-    height: 0.6rem;
-    flex: none;
-    border-radius: 50%;
-    box-shadow: 0 0 10px -1px currentColor;
+  .split .section-title {
+    margin-bottom: 1.75rem;
   }
 
-  .medal-world {
-    background: conic-gradient(#6366f1, #a855f7, #14b8a6, #6366f1);
-    color: #8b5cf6;
-  }
-
-  .medal-gold {
-    background: linear-gradient(135deg, #fde68a, #f59e0b);
-    color: #f59e0b;
-  }
-
-  .medal-plat {
-    background: linear-gradient(135deg, #e0f2fe, #7dd3fc);
-    color: #38bdf8;
-  }
-
-  .medal-silver {
-    background: linear-gradient(135deg, #f1f5f9, #94a3b8);
-    color: #94a3b8;
-  }
-
-  .medal-bronze {
-    background: linear-gradient(135deg, #fed7aa, #c2410c);
-    color: #ea580c;
-  }
-
-  /* Experience: a thin gradient rail through the dates. */
-  .timeline {
-    position: relative;
-  }
-
-  .timeline::before {
-    position: absolute;
-    top: 1.2rem;
-    bottom: 1.2rem;
-    left: 7.35rem;
-    width: 1px;
-    background: linear-gradient(var(--home-accent), var(--home-accent-2), transparent);
-    content: '';
-    opacity: 0.5;
-  }
-
-  .timeline li > div {
-    position: relative;
-    padding-left: 0.5rem;
-  }
-
-  .timeline li > div::before {
-    position: absolute;
-    top: 0.5rem;
-    left: -0.95rem;
-    width: 7px;
-    height: 7px;
-    border: 1.5px solid var(--home-accent);
-    border-radius: 50%;
-    background: var(--home-background);
-    content: '';
-  }
-
-  /* === Writing === */
-
+  /* Writing */
   .posts {
     margin: 0;
     padding: 0;
@@ -1655,174 +981,165 @@ const jsonLd = JSON.stringify({
   }
 
   .posts a {
-    display: grid;
-    padding: 0.95rem 0.9rem;
-    grid-template-columns: 4.6rem minmax(0, 1fr) auto;
+    display: flex;
+    padding: 0.95rem 0;
     align-items: baseline;
-    gap: 0.75rem;
-    border-radius: 0.8rem;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--home-line);
     color: var(--home-foreground);
     text-decoration: none;
-    transition: background-color 0.25s ease;
   }
 
-  .posts a:hover {
-    background: var(--home-card-hover);
+  .posts li:first-child a {
+    padding-top: 0;
   }
 
   .post-title {
-    font-size: 0.96rem;
+    flex: 1;
     font-weight: 500;
+    transition: color 0.15s ease;
   }
 
-  .posts .arrow {
+  .posts a:hover .post-title {
+    color: var(--home-accent);
+  }
+
+  .posts time {
     color: var(--home-muted);
+    font-family: var(--home-mono);
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .posts + .more {
+    margin-top: 1.25rem;
   }
 
   /* === Footer === */
 
   .page-footer {
+    border-top: 1px solid var(--home-line);
+  }
+
+  .footer-inner {
+    display: flex;
     padding-top: 2rem;
-    border-top: 1px solid var(--home-border);
+    padding-bottom: 3rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
     color: var(--home-muted);
-    font-size: 0.86rem;
+    font-size: 0.85rem;
   }
 
-  .page-footer p {
+  .footer-inner p {
+    display: flex;
     margin: 0;
-  }
-
-  .colophon {
-    margin-top: 0.5rem !important;
-    font-size: 0.76rem;
-  }
-
-  /* === Reveal on scroll === */
-
-  :global(.js-reveal) .reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms),
-      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms);
-  }
-
-  :global(.js-reveal) .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* Keep hover dimming working after reveal finishes. */
-  :global(.js-reveal) .dim-list > .reveal.is-visible {
-    transition:
-      opacity 0.3s ease,
-      background-color 0.25s ease;
-  }
-
-  @media (hover: hover) {
-    :global(.js-reveal) .dim-list:hover > .reveal.is-visible:not(:hover) {
-      opacity: 0.45;
-    }
+    gap: 0.6rem;
   }
 
   /* === Responsive === */
 
-  @media (max-width: 999px) {
-    .shell {
-      display: block;
-      max-width: 720px;
-      padding: 0 1.5rem;
+  @media (max-width: 960px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: 3rem;
     }
 
-    .intro {
-      position: relative;
-      height: auto;
-      padding: 3.5rem 0 1rem;
-    }
-
-    .side-nav {
-      display: none;
-    }
-
-    .intro-bottom {
-      margin-top: 2rem;
-    }
-
-    .content {
-      padding-top: 3rem;
+    .portrait :global(img) {
+      width: 240px;
+      height: 240px;
+      border-radius: 22px;
     }
 
     .section {
-      margin-bottom: 4.5rem;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
     }
-  }
 
-  @media (min-width: 1000px) and (max-width: 1180px) {
-    .shell {
-      padding: 0 2rem;
+    .split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 3rem;
     }
   }
 
-  @media (max-width: 640px) {
-    .shell {
-      padding: 0 1.1rem;
+  @media (max-width: 720px) {
+    .masthead-inner,
+    .page,
+    .footer-inner {
+      padding-right: 1.25rem;
+      padding-left: 1.25rem;
     }
 
-    .interest-grid {
+    .masthead-inner {
+      gap: 1rem;
+    }
+
+    .nav-links {
+      gap: 1.1rem;
+    }
+
+    .nav-links li:nth-child(-n + 2) {
+      display: none;
+    }
+
+    .hero {
+      padding: 3rem 0 3.5rem;
       grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
     }
 
-    .news li {
-      grid-template-columns: max-content max-content minmax(0, 1fr);
-      gap: 0.35rem 0.6rem;
-      padding: 0.8rem 0.4rem;
+    .portrait {
+      order: -1;
     }
 
-    .news p {
-      grid-column: 1 / -1;
+    .portrait :global(img) {
+      width: 120px;
+      height: 120px;
+      border-radius: 20px;
+    }
+
+    .section {
+      padding: 3rem 0;
+    }
+
+    .interests {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .interests li {
+      padding: 0;
+      border-left: none;
+    }
+
+    .interests h3 {
+      margin-top: 0.5rem;
     }
 
     .paper {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    .split {
       grid-template-columns: minmax(0, 1fr);
     }
 
     .rows li {
       grid-template-columns: minmax(0, 1fr);
-      gap: 0.25rem;
-      padding: 0.8rem 0.4rem;
-    }
-
-    .timeline::before,
-    .timeline li > div::before {
-      display: none;
-    }
-
-    .timeline li > div {
-      padding-left: 0;
+      gap: 0.2rem;
     }
 
     .posts a {
-      grid-template-columns: minmax(0, 1fr) auto;
-      padding: 0.85rem 0.4rem;
-    }
-
-    .posts time {
-      grid-column: 1 / -1;
+      flex-direction: column;
+      gap: 0.2rem;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .aurora,
-    .avatar-ring,
-    .status-dot::after {
+    .hero {
       animation: none;
-    }
-
-    :global(.js-reveal) .reveal {
-      opacity: 1;
-      transform: none;
-      transition: none;
     }
   }
 </style>
