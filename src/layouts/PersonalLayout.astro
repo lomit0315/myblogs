@@ -16,7 +16,13 @@ const { title, description } = Astro.props
   <head>
     <BaseHead {title} {description} ogImage='/og.png' />
     <ThemeProvider />
-    <meta name='theme-color' content='#ffffff' />
+    <meta name='theme-color' content='#fbfaf7' />
+    <link rel='preconnect' href='https://fonts.googleapis.com' />
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+    <link
+      rel='stylesheet'
+      href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap'
+    />
   </head>
   <body class='personal-body'>
     <slot />
@@ -24,38 +30,44 @@ const { title, description } = Astro.props
 </html>
 
 <style is:global>
-  /* Academic-homepage palette: white page, gray text, blue links. */
+  /* Editorial palette: warm paper, ink text, one cobalt accent. */
   .personal-root {
-    --home-max-width: 1180px;
-    --home-masthead-height: 3.5rem;
-    --home-background: #ffffff;
-    --home-foreground: #1f2328;
-    --home-text: #3d434a;
-    --home-muted: #6b727b;
-    --home-nav: #4a5058;
-    --home-nav-bar: #7a8288;
-    --home-border: #e6e8eb;
-    --home-link: #2259b0;
-    --home-link-hover: #163f80;
-    --home-badge: #00369f;
-    --home-shadow: rgb(0 0 0 / 28%);
+    --home-max-width: 800px;
+    --home-wide-width: 1040px;
+    --home-masthead-height: 3.75rem;
+    --home-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+    --home-sans:
+      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+      'Noto Sans', sans-serif;
+    --home-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --home-background: #fbfaf7;
+    --home-surface: #ffffff;
+    --home-foreground: #17181c;
+    --home-text: #42454d;
+    --home-muted: #7c808a;
+    --home-border: #e8e5de;
+    --home-chip: #f0eee8;
+    --home-underline: #c9c5bb;
+    --home-accent: #3451b2;
+    --home-on-accent: #ffffff;
+    --home-shadow: rgb(30 30 50 / 28%);
     background: var(--home-background);
     color: var(--home-text);
     scroll-padding-top: calc(var(--home-masthead-height) + 1rem);
   }
 
   .personal-root.dark {
-    --home-background: #121417;
-    --home-foreground: #eef0f3;
-    --home-text: #c4c9d0;
-    --home-muted: #8d95a0;
-    --home-nav: #b3b9c1;
-    --home-nav-bar: #8d95a0;
-    --home-border: #2a2f36;
-    --home-link: #8ab4ff;
-    --home-link-hover: #b3ceff;
-    --home-badge: #2f62d6;
-    --home-shadow: rgb(0 0 0 / 60%);
+    --home-background: #101114;
+    --home-surface: #16181c;
+    --home-foreground: #eceef2;
+    --home-text: #b9bec7;
+    --home-muted: #858b96;
+    --home-border: #262a31;
+    --home-chip: #1e2127;
+    --home-underline: #4a505b;
+    --home-accent: #9db1ff;
+    --home-on-accent: #101114;
+    --home-shadow: rgb(0 0 0 / 70%);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -69,13 +81,12 @@ const { title, description } = Astro.props
     margin: 0;
     background: var(--home-background);
     color: var(--home-text);
-    font-family:
-      -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
-      sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    font-family: var(--home-sans);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv11', 'ss01';
   }
 
   .personal-body * {
@@ -83,7 +94,7 @@ const { title, description } = Astro.props
   }
 
   .personal-body ::selection {
-    color: #ffffff;
-    background: var(--home-link);
+    color: var(--home-on-accent);
+    background: var(--home-accent);
   }
 </style>
