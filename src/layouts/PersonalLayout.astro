@@ -16,12 +16,12 @@ const { title, description } = Astro.props
   <head>
     <BaseHead {title} {description} ogImage='/og.png' />
     <ThemeProvider />
-    <meta name='theme-color' content='#fbfaf7' />
+    <meta name='theme-color' content='#f7f7f5' />
     <link rel='preconnect' href='https://fonts.googleapis.com' />
     <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
     <link
       rel='stylesheet'
-      href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap'
+      href='https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap'
     />
   </head>
   <body class='personal-body'>
@@ -30,44 +30,53 @@ const { title, description } = Astro.props
 </html>
 
 <style is:global>
-  /* Editorial palette: warm paper, ink text, one cobalt accent. */
+  /* Midnight palette: ink background, indigo/violet light, one warm accent. */
   .personal-root {
-    --home-max-width: 800px;
-    --home-wide-width: 1040px;
-    --home-masthead-height: 3.75rem;
-    --home-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
-    --home-sans:
-      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-      'Noto Sans', sans-serif;
-    --home-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    --home-background: #fbfaf7;
-    --home-surface: #ffffff;
-    --home-foreground: #17181c;
-    --home-text: #42454d;
-    --home-muted: #7c808a;
-    --home-border: #e8e5de;
-    --home-chip: #f0eee8;
-    --home-underline: #c9c5bb;
-    --home-accent: #3451b2;
-    --home-on-accent: #ffffff;
-    --home-shadow: rgb(30 30 50 / 28%);
+    --home-display: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --home-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+    --home-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --home-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --home-background: #f7f7f5;
+    --home-foreground: #0d0e14;
+    --home-text: #4a4c57;
+    --home-muted: #8a8c97;
+    --home-faint: #b9bbc4;
+    --home-border: rgb(13 14 20 / 9%);
+    --home-card: rgb(255 255 255 / 65%);
+    --home-card-hover: rgb(255 255 255 / 92%);
+    --home-accent: #5b4bf5;
+    --home-accent-2: #0ea5a4;
+    --home-warm: #f59e0b;
+    --home-glow-1: rgb(99 102 241 / 22%);
+    --home-glow-2: rgb(168 85 247 / 16%);
+    --home-glow-3: rgb(20 184 166 / 12%);
+    --home-spot: rgb(91 75 245 / 7%);
+    --home-shadow: rgb(20 20 40 / 14%);
+    --home-grain: 0.05;
     background: var(--home-background);
     color: var(--home-text);
-    scroll-padding-top: calc(var(--home-masthead-height) + 1rem);
+    color-scheme: light;
   }
 
   .personal-root.dark {
-    --home-background: #101114;
-    --home-surface: #16181c;
-    --home-foreground: #eceef2;
-    --home-text: #b9bec7;
-    --home-muted: #858b96;
-    --home-border: #262a31;
-    --home-chip: #1e2127;
-    --home-underline: #4a505b;
-    --home-accent: #9db1ff;
-    --home-on-accent: #101114;
-    --home-shadow: rgb(0 0 0 / 70%);
+    --home-background: #08090e;
+    --home-foreground: #f1f2f6;
+    --home-text: #a3a7b6;
+    --home-muted: #6c7080;
+    --home-faint: #3d404c;
+    --home-border: rgb(255 255 255 / 8%);
+    --home-card: rgb(255 255 255 / 2.5%);
+    --home-card-hover: rgb(255 255 255 / 5%);
+    --home-accent: #a59cff;
+    --home-accent-2: #5eead4;
+    --home-warm: #fbbf24;
+    --home-glow-1: rgb(79 70 229 / 30%);
+    --home-glow-2: rgb(147 51 234 / 20%);
+    --home-glow-3: rgb(13 148 136 / 14%);
+    --home-spot: rgb(124 108 255 / 9%);
+    --home-shadow: rgb(0 0 0 / 60%);
+    --home-grain: 0.07;
+    color-scheme: dark;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -83,10 +92,9 @@ const { title, description } = Astro.props
     color: var(--home-text);
     font-family: var(--home-sans);
     font-size: 16px;
-    line-height: 1.7;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    font-feature-settings: 'cv11', 'ss01';
   }
 
   .personal-body * {
@@ -94,7 +102,7 @@ const { title, description } = Astro.props
   }
 
   .personal-body ::selection {
-    color: var(--home-on-accent);
-    background: var(--home-accent);
+    color: #ffffff;
+    background: #5b4bf5;
   }
 </style>
