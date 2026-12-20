@@ -1,10 +1,10 @@
 {
-  "name": "Axi404",
-  "short_name": "Axi404",
+  "name": "Anhao Li",
+  "short_name": "Anhao Li",
   "icons": [
     { "src": "/favicon/favicon-256x256.png", "sizes": "256x256", "type": "image/png" }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#3451b2",
+  "background_color": "#fbfaf7",
   "display": "standalone"
 }

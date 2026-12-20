@@ -226,7 +226,9 @@ const jsonLd = JSON.stringify({
 
 <header class='masthead'>
   <nav class='masthead-inner' aria-label='Primary navigation'>
-    <a class='wordmark' href='/' aria-current='page'>Anhao Li</a>
+    <a class='wordmark' href='/' aria-current='page'
+      ><img src='/favicon/favicon.svg' alt='' width='24' height='24' />Anhao Li</a
+    >
     <ul class='nav-links'>
       {
         navItems.map((item) => (
@@ -551,6 +553,9 @@ const jsonLd = JSON.stringify({
   }
 
   .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     flex: none;
     color: var(--home-foreground);
     font-family: var(--home-serif);
@@ -558,6 +563,16 @@ const jsonLd = JSON.stringify({
     font-weight: 500;
     letter-spacing: -0.01em;
     text-decoration: none;
+  }
+
+  .wordmark img {
+    display: block;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+  }
+
+  .wordmark:hover img {
+    transform: rotate(-8deg);
   }
 
   .nav-links {
