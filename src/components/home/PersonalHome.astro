@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets'
 import { getBlogCollectionEn, sortMDByDate } from '@/server'
 
-import { Icon } from '@/components/user'
+import { Icon, SimpleIcon } from '@/components/user'
 import avatar from '@/assets/profile-avatar.jpg'
 import lhtbLeaderboard from '@/assets/publications/lhtb-leaderboard.png'
 import recursiveSynthesisFigure from '@/assets/publications/recursive-synthesis.png'
@@ -22,25 +22,43 @@ const navItems = [
   { label: 'CV', href: '/cv.pdf', external: true }
 ]
 
-const links = [
-  { label: 'Email', href: `mailto:${email}` },
-  { label: 'Google Scholar', href: scholarUrl },
-  { label: 'GitHub', href: githubUrl },
-  { label: 'LinkedIn', href: linkedinUrl },
-  { label: 'CV', href: '/cv.pdf' }
+type Link = {
+  label: string
+  href: string
+  icon?: 'email' | 'document'
+  brand?: string
+  linkedin?: boolean
+}
+
+const links: Link[] = [
+  { label: 'Email', href: `mailto:${email}`, icon: 'email' },
+  { label: 'Google Scholar', href: scholarUrl, brand: 'googlescholar' },
+  { label: 'GitHub', href: githubUrl, brand: 'github' },
+  { label: 'LinkedIn', href: linkedinUrl, linkedin: true },
+  { label: 'CV', href: '/cv.pdf', icon: 'document' }
 ]
+
+// Small monogram tiles standing in for organization logos.
+const orgs = {
+  umn: { mark: 'M', bg: '#7a0019', fg: '#ffcc33', name: 'University of Minnesota' },
+  vecml: { mark: 'V', bg: '#111827', fg: '#ffffff', name: 'VecML' },
+  icpc: { mark: 'ICPC', bg: '#1d4ed8', fg: '#ffffff', name: 'ICPC' }
+}
 
 const interests = [
   {
     title: 'Recursive Self-Improvement',
+    icon: `<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/><path d="M12 8.5v7M8.5 12h7"/>`,
     body: 'Systems that get better on their own: synthesizing harder tasks, verifying their own outcomes, and training on what survives.'
   },
   {
     title: 'Agents',
+    icon: `<rect x="4" y="5" width="16" height="12" rx="3"/><path d="M9 21h6M12 17v4"/><circle cx="9.5" cy="11" r="1.1" fill="currentColor"/><circle cx="14.5" cy="11" r="1.1" fill="currentColor"/>`,
     body: 'Language-model agents that use tools and act in real environments, and the harnesses and post-training that make them dependable.'
   },
   {
     title: 'Long-Horizon Tasks',
+    icon: `<path d="M3 18c3 0 3-6 6-6s3 4 6 4 3-9 6-9"/><circle cx="3" cy="18" r="1.4" fill="currentColor"/><circle cx="21" cy="7" r="1.4" fill="currentColor"/>`,
     body: 'Work that takes hundreds of steps, where a single pass/fail says little: dense rewards, credit assignment, and benchmarks that measure partial progress.'
   }
 ]
@@ -103,31 +121,39 @@ const publications = [
 
 const news = [
   {
+    emoji: '📄',
     date: 'Aug 2026',
     html: `<a href="https://arxiv.org/abs/2608.05466" target="_blank" rel="noreferrer">Recursive Synthesis for Long-Horizon Terminal Tasks</a> is out on arXiv.`
   },
   {
+    emoji: '🚀',
     date: 'Jul 2026',
     html: `Released <a href="https://arxiv.org/abs/2607.08964" target="_blank" rel="noreferrer">Long-Horizon-Terminal-Bench</a>, a benchmark for agents on extended terminal tasks.`
   },
   {
+    emoji: '💼',
     date: 'Jul 2026',
     html: 'Wrapped up my second internship at VecML in Bellevue, WA, on LLM agent infrastructure.'
   },
   {
+    emoji: '🏆',
     date: 'Mar 2026',
     html: 'Qualified for the <strong>ICPC World Finals</strong>: 9th in North America at NAC, the first UMN team to qualify in 10 years.'
   },
   {
+    emoji: '🥇',
     date: 'Nov 2025',
     html: '<strong>Gold</strong> at the ICPC North Central NA Regional, our second regional gold in a row.'
   },
   {
+    emoji: '💼',
     date: 'Aug 2025',
     html: 'Finished a software engineering internship at VecML, building an AI data analysis platform.'
   },
-  { date: 'Nov 2024', html: '<strong>Gold</strong> at the ICPC North Central NA Regional.' },
+  { emoji: '🥇',
+    date: 'Nov 2024', html: '<strong>Gold</strong> at the ICPC North Central NA Regional.' },
   {
+    emoji: '🎓',
     date: 'Sep 2024',
     html: `Started my Bachelor's in Computer Science at the <a href="${umnUrl}" target="_blank" rel="noreferrer">University of Minnesota</a>.`
   }
@@ -136,39 +162,45 @@ const news = [
 const honors = [
   {
     date: '2026',
+    emoji: '🏆',
     title: 'ICPC World Finalist',
     detail: '9th in North America at NAC; first UMN team to qualify in 10 years'
   },
   {
     date: '2024–25',
+    emoji: '🥇',
     title: 'Gold Medal, ICPC North Central NA Regional',
     detail: 'Two consecutive years'
   },
-  { date: '2021', title: 'USACO Platinum', detail: 'Global top 30' },
-  { date: '2021', title: 'Bronze Medal, National Olympiad in Informatics' },
-  { date: '2021', title: 'Silver Medal, NOI Winter Camp' },
-  { date: '6×', title: 'First Prize, NOIP / CSP' }
+  { date: '2021', emoji: '💎', title: 'USACO Platinum', detail: 'Global top 30' },
+  { date: '2021', emoji: '🥉', title: 'Bronze Medal, National Olympiad in Informatics' },
+  { date: '2021', emoji: '🥈', title: 'Silver Medal, NOI Winter Camp' },
+  { date: '6×', emoji: '🏅', title: 'First Prize, NOIP / CSP' }
 ]
 
 const experience = [
   {
     date: '2024–',
     title: "Bachelor's in Computer Science",
+    org: 'umn',
     detail: 'University of Minnesota Twin Cities · GPA 3.96'
   },
   {
     date: '2026–27',
     title: 'ICPC Coach',
+    org: 'icpc',
     detail: 'University of Minnesota'
   },
   {
     date: '2026',
     title: 'Software Engineer Intern',
+    org: 'vecml',
     detail: 'VecML · LLM agent infrastructure and evaluation'
   },
   {
     date: '2025',
     title: 'Software Engineer Intern',
+    org: 'vecml',
     detail: 'VecML · AI data analysis platform'
   }
 ]
@@ -245,9 +277,13 @@ const jsonLd = JSON.stringify({
         <span>long-horizon tasks</span>.
       </p>
       <p class='affiliation'>
-        Computer Science at the
-        <a href={umnUrl} target='_blank' rel='noreferrer'>University of Minnesota</a>. ICPC World
-        Finalist.
+        <span class='chip'>
+          <span class='tile' style={`--bg:${orgs.umn.bg};--fg:${orgs.umn.fg}`} aria-hidden='true'
+            >{orgs.umn.mark}</span
+          >
+          CS @ <a href={umnUrl} target='_blank' rel='noreferrer'>University of Minnesota</a>
+        </span>
+        <span class='chip'><span class='chip-emoji' aria-hidden='true'>🏆</span>ICPC World Finalist</span>
       </p>
       <ul class='hero-links'>
         {
@@ -257,11 +293,12 @@ const jsonLd = JSON.stringify({
                 href={link.href}
                 target={link.href.startsWith('mailto') ? undefined : '_blank'}
                 rel='noreferrer'
+                class:list={[link.brand && `brand-${link.brand}`]}
               >
+                {link.icon && <Icon name={link.icon} />}
+                {link.brand && <SimpleIcon name={link.brand} size='16' />}
+                {link.linkedin && <span class='linkedin-mark' aria-hidden='true' />}
                 {link.label}
-                <span class='ne' aria-hidden='true'>
-                  ↗
-                </span>
               </a>
             </li>
           ))
@@ -305,7 +342,21 @@ const jsonLd = JSON.stringify({
         {
           interests.map((item, index) => (
             <li>
-              <span class='index'>0{index + 1}</span>
+              <div class='interest-head'>
+                <span class='interest-icon'>
+                  <svg
+                    viewBox='0 0 24 24'
+                    fill='none'
+                    stroke='currentColor'
+                    stroke-width='1.6'
+                    stroke-linecap='round'
+                    stroke-linejoin='round'
+                    aria-hidden='true'
+                    set:html={item.icon}
+                  />
+                </span>
+                <span class='index'>0{index + 1}</span>
+              </div>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
             </li>
@@ -352,11 +403,13 @@ const jsonLd = JSON.stringify({
               </p>
               <p class='paper-meta'>
                 <span class='venue'>{publication.venue}</span>
-                <a href={publication.paper} target='_blank' rel='noreferrer'>
-                  Paper ↗
+                <a class='btn' href={publication.paper} target='_blank' rel='noreferrer'>
+                  <Icon name='document' />
+                  Paper
                 </a>
-                <a href={publication.project} target='_blank' rel='noreferrer'>
-                  Project ↗
+                <a class='btn' href={publication.project} target='_blank' rel='noreferrer'>
+                  <Icon name='earth' />
+                  Project
                 </a>
               </p>
               <p class='paper-summary'>{publication.summary}</p>
@@ -378,7 +431,10 @@ const jsonLd = JSON.stringify({
           news.map((item) => (
             <li>
               <time>{item.date}</time>
-              <p set:html={item.html} />
+              <p>
+                <span class='emoji' aria-hidden='true'>{item.emoji}</span>
+                <span set:html={item.html} />
+              </p>
             </li>
           ))
         }
@@ -395,8 +451,11 @@ const jsonLd = JSON.stringify({
             <li>
               <time>{item.date}</time>
               <div>
-                <p class='row-title'>{item.title}</p>
-                {item.detail && <p class='row-detail'>{item.detail}</p>}
+                <p class='row-title'>
+                  <span class='emoji' aria-hidden='true'>{item.emoji}</span>
+                  {item.title}
+                </p>
+                {item.detail && <p class='row-detail indent'>{item.detail}</p>}
               </div>
             </li>
           ))
@@ -410,9 +469,16 @@ const jsonLd = JSON.stringify({
           experience.map((item) => (
             <li>
               <time>{item.date}</time>
-              <div>
-                <p class='row-title'>{item.title}</p>
-                <p class='row-detail'>{item.detail}</p>
+              <div class='with-tile'>
+                <span
+                  class:list={['tile', 'tile-lg', item.org === 'icpc' && 'tile-wide']}
+                  style={`--bg:${orgs[item.org as keyof typeof orgs].bg};--fg:${orgs[item.org as keyof typeof orgs].fg}`}
+                  aria-hidden='true'>{orgs[item.org as keyof typeof orgs].mark}</span
+                >
+                <div>
+                  <p class='row-title'>{item.title}</p>
+                  <p class='row-detail'>{item.detail}</p>
+                </div>
               </div>
             </li>
           ))
@@ -444,10 +510,17 @@ const jsonLd = JSON.stringify({
 <footer class='page-footer'>
   <div class='footer-inner'>
     <p>© {new Date().getFullYear()} Anhao Li</p>
-    <p>
-      <a href={`mailto:${email}`}>{email}</a>
-      <span aria-hidden='true'>·</span>
-      <a href={`mailto:${personalEmail}`}>{personalEmail}</a>
+    <p class='footer-icons'>
+      <a href={`mailto:${email}`} aria-label='Email'><Icon name='email' /></a>
+      <a href={scholarUrl} target='_blank' rel='noreferrer' aria-label='Google Scholar'
+        ><SimpleIcon name='googlescholar' size='16' /></a
+      >
+      <a href={githubUrl} target='_blank' rel='noreferrer' aria-label='GitHub'
+        ><SimpleIcon name='github' size='16' /></a
+      >
+      <a href={linkedinUrl} target='_blank' rel='noreferrer' aria-label='LinkedIn'
+        ><span class='linkedin-mark mono' aria-hidden='true'></span></a
+      >
     </p>
   </div>
 </footer>
@@ -663,39 +736,114 @@ const jsonLd = JSON.stringify({
 
   .hero-links {
     display: flex;
-    margin: 2.5rem 0 0;
+    margin: 2.25rem 0 0;
     padding: 0;
     flex-wrap: wrap;
-    gap: 0.6rem 1.75rem;
+    gap: 0.6rem;
     list-style: none;
   }
 
   .hero-links a {
     display: inline-flex;
-    align-items: baseline;
-    gap: 0.2rem;
+    padding: 0.45rem 0.9rem 0.45rem 0.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--home-line);
+    border-radius: 999px;
     color: var(--home-foreground);
-    font-size: 0.95rem;
+    font-size: 0.88rem;
     font-weight: 500;
     text-decoration: none;
-    transition: color 0.15s ease;
-  }
-
-  .ne {
-    color: var(--home-muted);
-    font-size: 0.8em;
     transition:
-      color 0.15s ease,
-      transform 0.2s ease;
+      border-color 0.15s ease,
+      background-color 0.15s ease,
+      transform 0.15s ease;
   }
 
   .hero-links a:hover {
-    color: var(--home-accent);
+    border-color: var(--home-underline);
+    background: var(--home-subtle);
+    transform: translateY(-1px);
   }
 
-  .hero-links a:hover .ne {
-    color: var(--home-accent);
-    transform: translate(2px, -2px);
+  .hero-links :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    color: var(--home-text);
+  }
+
+  .brand-googlescholar :global(svg) {
+    color: #4285f4;
+  }
+
+  .linkedin-mark {
+    display: grid;
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    place-items: center;
+    border-radius: 3px;
+    background: #0a66c2;
+  }
+
+  .linkedin-mark::after {
+    color: #ffffff;
+    content: 'in';
+    font:
+      800 0.6rem/1 Arial,
+      sans-serif;
+  }
+
+  .linkedin-mark.mono {
+    background: currentColor;
+  }
+
+  .linkedin-mark.mono::after {
+    color: var(--home-background);
+  }
+
+  /* Monogram tiles that stand in for organization logos. */
+  .tile {
+    display: inline-grid;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    place-items: center;
+    border-radius: 5px;
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .tile-lg {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9px;
+    font-size: 1rem;
+  }
+
+  .tile-wide {
+    font-size: 0.58rem;
+    letter-spacing: 0.02em;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .chip-emoji {
+    font-size: 1rem;
+  }
+
+  .affiliation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
   }
 
   .portrait {
@@ -774,6 +922,27 @@ const jsonLd = JSON.stringify({
     border-left: none;
   }
 
+  .interest-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .interest-icon {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--home-accent) 9%, transparent);
+    color: var(--home-accent);
+  }
+
+  .interest-icon svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
   .interests .index {
     color: var(--home-muted);
     font-family: var(--home-mono);
@@ -781,7 +950,7 @@ const jsonLd = JSON.stringify({
   }
 
   .interests h3 {
-    margin: 1.75rem 0 0.6rem;
+    margin: 1.25rem 0 0.6rem;
     color: var(--home-foreground);
     font-size: 1.08rem;
     white-space: nowrap;
@@ -878,9 +1047,39 @@ const jsonLd = JSON.stringify({
   }
 
   .venue {
-    color: var(--home-text);
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, #b31b1b 10%, transparent);
+    color: #b31b1b;
     font-family: var(--home-mono);
-    font-size: 0.78rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+
+  :global(.dark) .venue {
+    background: rgb(255 120 120 / 12%);
+    color: #ff8a8a;
+  }
+
+  .paper-meta .btn {
+    display: inline-flex;
+    padding: 0.15rem 0.65rem;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid var(--home-line);
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+
+  .paper-meta .btn:hover {
+    border-color: var(--home-underline);
+    background: var(--home-subtle);
+    color: var(--home-foreground);
+  }
+
+  .paper-meta .btn :global(svg) {
+    width: 0.8rem;
+    height: 0.8rem;
   }
 
   .paper-meta a,
@@ -951,6 +1150,27 @@ const jsonLd = JSON.stringify({
 
   .compact li {
     grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  .emoji {
+    display: inline-block;
+    width: 1.5rem;
+    flex: none;
+    font-size: 0.95rem;
+  }
+
+  .rows li > p {
+    display: flex;
+  }
+
+  .rows .indent {
+    padding-left: 1.5rem;
+  }
+
+  .with-tile {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
   }
 
   .row-title {
@@ -1035,7 +1255,27 @@ const jsonLd = JSON.stringify({
   .footer-inner p {
     display: flex;
     margin: 0;
+    align-items: center;
     gap: 0.6rem;
+  }
+
+  .footer-icons {
+    gap: 1rem !important;
+  }
+
+  .footer-icons a {
+    display: grid;
+    color: var(--home-muted);
+    transition: color 0.15s ease;
+  }
+
+  .footer-icons a:hover {
+    color: var(--home-foreground);
+  }
+
+  .footer-icons :global(svg) {
+    width: 1rem;
+    height: 1rem;
   }
 
   /* === Responsive === */
